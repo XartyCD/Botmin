@@ -1,0 +1,25 @@
+SHELL := cmd.exe
+.SHELLFLAGS := /C
+
+DESKTOP_ROOT := frontend/desktop
+PIP := python -m pip
+
+.PHONY: run build clean
+
+run:
+	@cd $(DESKTOP_ROOT) && \
+		$(PIP) install --quiet --upgrade pip setuptools wheel --no-warn-script-location && \
+		$(PIP) install --quiet --no-warn-script-location websockets customtkinter pillow pystray darkdetect && \
+		python botmin-desktop
+
+build:
+	@cd $(DESKTOP_ROOT) && \
+		$(PIP) install --quiet --upgrade pip setuptools wheel --no-warn-script-location && \
+		$(PIP) install --quiet --no-warn-script-location pyinstaller websockets customtkinter pillow pystray darkdetect && \
+		pyinstaller --noconsole --windowed botmin-desktop --name BotminClient --icon "desktop_app/assets/botmin.ico" --add-data "desktop_app;desktop_app"
+
+clean:
+	@cd $(DESKTOP_ROOT) && \
+		if exist dist rmdir /S /Q dist && \
+		if exist build rmdir /S /Q build && \
+		if exist BotminClient.spec del /Q BotminClient.spec

@@ -1,0 +1,9 @@
+# Default configuration for Botmin desktop client.
+# Values can be overridden by creating $HOME/.config/botmin-desktop/env
+# or editing /etc/botmin-desktop/env (installed as a config file).
+
+SIGNAL_TOKEN=a16a721f86094492068a3feb84ef6fe
+SIGNAL_URL=ws://5.178.96.117:8085/ws
+SIGNAL_TUN_ENABLE=1
+SIGNAL_TUN_IFACE=tunbot0
+SIGNAL_TUN_MTU=1380

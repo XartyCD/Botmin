@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  signal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: botmin-signal
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8085:8085"

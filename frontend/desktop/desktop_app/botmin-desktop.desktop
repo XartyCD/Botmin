@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Botmin VPN
+Comment=Connect and monitor your Botmin VPN peers
+Exec=botmin-desktop
+Icon=botmin-desktop
+Terminal=false
+Type=Application
+Categories=Network;Utility;
+StartupWMClass=botmin-desktop
