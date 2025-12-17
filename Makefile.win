@@ -6,6 +6,7 @@ DESKTOP_ROOT := frontend/desktop
 PIP := $(PYTHON) -m pip
 
 .PHONY: run build clean
+.PHONY: build-onefile
 
 run:
 	@cd $(DESKTOP_ROOT) && \
@@ -18,6 +19,12 @@ build:
 		$(PIP) install --quiet --upgrade pip setuptools wheel --no-warn-script-location && \
 		$(PIP) install --quiet --no-warn-script-location pyinstaller websockets customtkinter pillow pystray darkdetect && \
 		$(PYTHON) -m PyInstaller --clean --noconfirm --noconsole --windowed botmin-desktop --name BotminClient --icon "desktop_app/assets/botmin.ico" --add-data "desktop_app;desktop_app"
+
+build-onefile:
+	@cd $(DESKTOP_ROOT) && \
+		$(PIP) install --quiet --upgrade pip setuptools wheel --no-warn-script-location && \
+		$(PIP) install --quiet --no-warn-script-location pyinstaller websockets customtkinter pillow pystray darkdetect && \
+		$(PYTHON) -m PyInstaller --clean --noconfirm --onefile --noconsole --windowed botmin-desktop --name BotminClient --icon "desktop_app/assets/botmin.ico" --add-data "desktop_app;desktop_app"
 
 
 clean:
